@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meey Chat CMS – Dashboard theo dõi AI (US2)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<style>
+:root{--bg:#F1F4FB;--sf:#fff;--ink:#0B1220;--mu:#5B6677;--bd:#E0E6F3;--pr:#1F4FD8;--pr2:#0A2A9E;--cy:#22C3EE;--tint:#E8EEFF;--ok:#0E7A43;--okb:#DCF5E7;--wn:#8A5A00;--wnb:#FFF0C7;--er:#B42318;--erb:#FDE4E1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A1020;--sf:#131C33;--ink:#EDF1FA;--mu:#A3AEC4;--bd:#25324F;--pr:#6E98FF;--cy:#35D0F5;--tint:#1B2A52;--ok:#5EE0A0;--okb:#0F3524;--wn:#FBD36B;--wnb:#3A2D08;--er:#FF9C92;--erb:#40130F}}
+:root[data-theme=dark]{--bg:#0A1020;--sf:#131C33;--ink:#EDF1FA;--mu:#A3AEC4;--bd:#25324F;--pr:#6E98FF;--cy:#35D0F5;--tint:#1B2A52;--ok:#5EE0A0;--okb:#0F3524;--wn:#FBD36B;--wnb:#3A2D08;--er:#FF9C92;--erb:#40130F}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Be Vietnam Pro",Inter,"Segoe UI",Arial,sans-serif}
+svg.i{display:block;flex:none}
+.top{background:var(--sf);border-bottom:1px solid var(--bd)}.top .in{max-width:1240px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.lg{display:flex;align-items:center;gap:10px;color:var(--pr)}.lg b{font-size:19px;font-weight:800;letter-spacing:-.2px;line-height:1}.lg small{display:block;font-size:8.5px;font-weight:700;letter-spacing:.5px;margin-top:3px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}.nav button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--pr);font:600 14px "Be Vietnam Pro",Arial,sans-serif;cursor:pointer;border-bottom:3px solid transparent}.nav .on{border-bottom-color:var(--cy)}.nav button:disabled{opacity:.45;cursor:default}
+.lang{color:var(--pr);font-weight:800;font-size:17px}.lang sup{font-size:11px;font-weight:500}.av{width:36px;height:36px;border-radius:50%;background:var(--pr);color:#fff;display:grid;place-items:center;font-weight:700}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0A2A9E 0%,#1346D8 55%,#1C5DF2 100%);color:#fff;padding:36px 0 96px}
+.hero .in{max-width:1240px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+.hero h1{margin:0;font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-.5px}.hero h1 span{display:block;font-size:20px;font-weight:500;letter-spacing:0;margin-top:8px;opacity:.95}
+.chip2{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px;border:1px solid #35D0F5;border-radius:6px;background:rgba(53,208,245,.12);color:#35D0F5;font-weight:700;font-size:13px;letter-spacing:.3px}
+.ring{position:absolute;right:-60px;top:-70px;opacity:.9}
+.main{max-width:1240px;margin:-72px auto 0;padding:0 28px 40px;position:relative;z-index:2}
+.demo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.55);border-radius:12px;padding:6px 12px;margin-bottom:14px;font-size:12px;color:#fff}
+.demo select{min-height:36px;background:#fff;color:#0B1220}
+.p,.c{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:16px 20px;box-shadow:0 2px 10px rgba(10,42,158,.07)}
+.tabs{display:inline-flex;background:var(--tint);border-radius:14px;padding:4px;gap:2px}.tabs button{min-height:44px;padding:0 22px;border:0;border-radius:11px;background:none;color:var(--pr);font:700 14px "Be Vietnam Pro",Arial,sans-serif;cursor:pointer}.tabs .on{background:var(--pr);color:#fff;box-shadow:0 2px 8px rgba(31,79,216,.35)}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:14px}.fl{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.fl label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu);font-weight:500}
+select,input[type=date]{min-height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--ink);font:500 14px "Be Vietnam Pro",Arial,sans-serif}
+.sg{display:inline-flex;border:1px solid var(--bd);border-radius:12px;overflow:hidden}.sg button{min-height:44px;padding:0 18px;border:0;background:var(--sf);color:var(--ink);font:600 14px "Be Vietnam Pro",Arial,sans-serif;cursor:pointer}.sg .on{background:var(--pr);color:#fff}
+.err{color:var(--er);font-size:12px;font-weight:600}.upd{color:var(--mu);font-size:12px;display:flex;gap:6px;align-items:center}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:16px 0}
+.c{display:flex;gap:14px;align-items:flex-start}.ic{width:46px;height:46px;border-radius:14px;background:var(--tint);color:var(--pr);display:grid;place-items:center}
+.c .l{color:var(--mu);font-size:12.5px;font-weight:500}.c .v{font-size:28px;font-weight:800;color:var(--pr);line-height:1.2;margin:2px 0}.c .s{color:var(--mu);font-size:12px}
+.rw{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;margin-bottom:16px}
+.p h2{margin:0 0 12px;font-size:16px;font-weight:700}.p h2 small{font-weight:400;color:var(--mu);font-size:12px;margin-left:6px}
+.lgd{display:flex;gap:18px;margin-top:8px;font-size:12px;color:var(--mu)}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd);font-size:13px}th{color:var(--mu);font-size:12px;font-weight:600;background:var(--bg)}.n{text-align:right}
+.tg{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}.g{background:var(--okb);color:var(--ok)}.y{background:var(--wnb);color:var(--wn)}.r{background:var(--erb);color:var(--er)}
+.bn{border-radius:14px;padding:12px 16px;margin:0 0 16px;background:var(--wnb);color:var(--wn);font-weight:600}.bn .pr{height:8px;border-radius:4px;background:rgba(0,0,0,.1);margin-top:8px;overflow:hidden}.bn .pr i{display:block;height:100%;background:#F59E0B}
+.bn.red{background:var(--erb);color:var(--er)}
+.em{text-align:center;color:var(--mu);padding:44px 10px}.btn{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--pr);color:#fff;font:700 14px "Be Vietnam Pro",Arial,sans-serif;cursor:pointer}
+.pg{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:12px;color:var(--mu)}.pg button{min-height:36px;min-width:36px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--ink);cursor:pointer}.pg button:disabled{opacity:.4}
+.sc{max-height:380px;overflow:auto}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#0B1220;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none}
+.inf{display:inline-block;vertical-align:middle;color:var(--mu);cursor:help}.inf:focus-visible{outline:2px solid var(--pr);border-radius:50%}
+.sb{display:flex;gap:16px;align-items:center;border-radius:18px;padding:16px 20px;margin-top:16px;border:1px solid transparent}.sb .dt{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.55);display:grid;place-items:center;flex:none}.sb b{font-size:18px;font-weight:800}.sb .s0{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;opacity:.85}.sb .s2{font-weight:600;margin-top:2px}
+.sb.g{background:var(--okb);color:var(--ok)}.sb.y{background:var(--wnb);color:var(--wn)}.sb.r{background:var(--erb);color:var(--er)}.sb.n{background:var(--sf);color:var(--mu);border-color:var(--bd)}
+@media(prefers-color-scheme:dark){.sb .dt{background:rgba(0,0,0,.25)}}
+.note{color:var(--mu);font-size:12px;margin-top:10px}
+@media(max-width:700px){.hero h1{font-size:32px}.top .in{gap:10px}.rw{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+<div class="lg"><svg width="40" height="34" viewBox="0 0 44 38" fill="#1F4FD8" aria-hidden="true"><polygon points="0,26 12,3 22,20 32,3 44,26 36,26 32,18 22,37 12,18 8,26"/></svg><div><b>Meey Chat</b><small>CMS · PROSPERITY FOR PEOPLE</small></div></div>
+<div class="nav" id="nav"></div><span class="lang">VI<sup>/EN</sup></span><span class="av">A</span></div></div>
+<div class="hero"><svg class="ring" width="520" height="520" viewBox="0 0 520 520" fill="none" aria-hidden="true"><circle cx="260" cy="260" r="230" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="260" cy="260" r="200" stroke="#fff" stroke-opacity=".35" stroke-width="14" stroke-dasharray="1.5 11"/><circle cx="260" cy="260" r="150" stroke="#35D0F5" stroke-opacity=".7" stroke-width="5"/><circle cx="260" cy="260" r="120" stroke="#fff" stroke-opacity=".2" stroke-width="1" stroke-dasharray="4 6"/></svg>
+<div class="in"><h1>DASHBOARD<span>THEO DÕI CÁC CHỈ SỐ AI</span></h1><div class="chip2"><svg width="10" height="12" viewBox="0 0 10 12" fill="#35D0F5"><path d="M0 0l10 6-10 6z"/></svg>LƯỢT DÙNG · CHI PHÍ · CHẤT LƯỢNG<svg width="10" height="12" viewBox="0 0 10 12" fill="#35D0F5"><path d="M10 0L0 6l10 6z"/></svg></div></div></div>
+<div class="main">
+<div class="demo"><b>Chế độ trình bày</b><label>Trạng thái màn hình <select id="vw" onchange="S.view=this.value;R()"><option value="ok">Bình thường</option><option value="empty">Không có dữ liệu</option><option value="error">Lỗi tải dữ liệu</option><option value="noperm">Không có quyền</option></select></label><span>Chỉ để demo luồng, không có trong sản phẩm. Dữ liệu minh họa.</span></div>
+<div id="app"></div>
+</div>
+<div id="tip"></div>
+<script>
+const P={use:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',usr:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14a6 6 0 0 1 3.5 6"/>',ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2A3 3 0 0 0 12 8c-1.7 0-3 .9-3 2s1.3 1.8 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-2.5-1.2M12 6v2M12 16v2"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',gauge:'<path d="M4 18a9 9 0 1 1 16 0M12 13l4-4"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'};
+const I=(n,s=22)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const $=s=>document.querySelector(s);
+const f=(n,d=0)=>Number(n).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const MAXT={sm:15,vo:45};
+const S={tab:'use',range:7,feat:'all',mode:'day',view:'ok',page:0,a:'2026-11-01',b:'2026-11-25',cerr:'',cn:25};
+const mk=(l,sm,vo,k,lab)=>({l,lab:lab||l,sm,vo,c1:sm*1.1,c2:vo*2.2,er:1.2+rnd(k+9)*2.6,ps:6+rnd(k+4)*3,pv:22+rnd(k+8)*8});
+function days(n){const o=[],e=new Date(2026,10,25);for(let i=n-1;i>=0;i--){const d=new Date(e);d.setDate(e.getDate()-i);const k=n-1-i,r=Math.round(1700+300*Math.sin(k/2.3)+rnd(k)*260),sm=Math.round(r*.65);const l=d.getDate()+'/'+(d.getMonth()+1);o.push(mk(l,sm,r-sm,k,String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()))}return o}
+const hrs=()=>Array.from({length:24},(_,k)=>{const h=(14+k)%24,sm=Math.round(55+rnd(k)*35),vo=Math.round(25+rnd(k+5)*20);return mk(h+'h',sm,vo,k*3,String(h).padStart(2,'0')+':00')});
+const mons=()=>[6,7,8,9,10,11].map((m,k)=>{const sm=Math.round(52000*(.75+rnd(k+20)*.3));return mk('T'+m,sm,Math.round(sm*.53),k+30,'Tháng '+m+'/2026')});
+const N=()=>S.range==='m'?25:S.range==='c'?S.cn:S.range;
+const D=()=>S.tab==='cost'&&S.mode==='month'?mons():N()===1?hrs():days(N());
+const vl=d=>S.feat==='all'?d.sm+d.vo:S.feat==='sm'?d.sm:d.vo;
+const cr=d=>S.feat==='all'?d.c1+d.c2:S.feat==='sm'?d.c1:d.c2;
+const sum=(a,fn)=>a.reduce((s,d)=>s+fn(d),0);
+const E=()=>S.view==='empty';
+const tip=(t)=>` data-tip="${t.replace(/"/g,'&quot;')}"`;
+const CA='var(--pr)',CB='var(--cy)';
+function bars(A,fn,names){const W=720,H=240,pl=52,pb=28,pt=10,t=A.map(fn),mx=Math.max(...t.map(x=>x[0]+x[1]))*1.12||1,bw=(W-pl)/A.length;let g='';
+for(let i=0;i<=4;i++){const y=pt+(H-pt-pb)*i/4;g+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--mu)">${f(mx*(1-i/4))}</text>`}
+A.forEach((d,i)=>{const[a,b]=t[i],x=pl+i*bw+bw*.2,w=bw*.6,k=(H-pt-pb)/mx,yb=H-pb,tt=`${d.lab}<br>${names?names[0]+': '+f(a)+'<br>'+names[1]+': '+f(b)+'<br>':''}<b>Tổng: ${f(a+b)}</b>`;
+ g+=`<g${tip(tt)}><rect x="${x}" y="${yb-a*k}" width="${w}" height="${a*k}" rx="3" fill="${CA}"/>${b?`<rect x="${x}" y="${yb-a*k-b*k}" width="${w}" height="${b*k}" rx="3" fill="${CB}"/>`:''}<rect x="${pl+i*bw}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="transparent"/></g>`;
+ if(A.length<=12||i%Math.ceil(A.length/10)==0)g+=`<text x="${x+w/2}" y="${H-9}" text-anchor="middle" font-size="11" fill="var(--mu)">${d.l}</text>`});
+return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Biểu đồ cột">${g}</svg>`+(names?`<div class="lgd"><span><i style="background:${CA}"></i>${names[0]}</span><span><i style="background:${CB}"></i>${names[1]}</span></div>`:'')}
+function line(A,fn,dg,u,id,lo){const W=720,H=210,pl=52,pb=26,pt=10,v=A.map(fn),mn=lo==null?0:lo,mx=lo==null?(Math.max(...v)*1.15||1):100,st=(W-pl-12)/(A.length-1||1),k=(H-pt-pb)/(mx-mn);let g=`<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${CA}" stop-opacity=".28"/><stop offset="1" stop-color="${CA}" stop-opacity="0"/></linearGradient></defs>`;
+for(let i=0;i<=3;i++){const y=pt+(H-pt-pb)*i/3;g+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--mu)">${f(mn+(mx-mn)*(1-i/3),dg)}</text>`}
+const pts=v.map((y,i)=>[pl+i*st,H-pb-(y-mn)*k]);
+g+=`<path d="M${pts[0][0]},${H-pb} L${pts.map(p=>p.join(',')).join(' L')} L${pts[pts.length-1][0]},${H-pb}z" fill="url(#${id})"/><polyline fill="none" stroke="${CA}" stroke-width="2.6" stroke-linejoin="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+pts.forEach((p,i)=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="transparent"${tip(A[i].lab+'<br><b>'+f(v[i],dg)+u+'</b>')}/><circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="${CA}" pointer-events="none"/>`;if(i%Math.ceil(A.length/8)==0)g+=`<text x="${p[0]}" y="${H-7}" text-anchor="middle" font-size="11" fill="var(--mu)">${A[i].l}</text>`});
+return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Biểu đồ đường">${g}</svg>`}
+const card=(ic,a,b,c,t)=>`<div class="c"><div class="ic">${I(ic)}</div><div><div class="l">${a}${t?` <span class="inf"${tip(t)} tabindex="0" aria-label="Giải thích">${I('info',14)}</span>`:''}</div><div class="v">${b}</div><div class="s">${c||'&nbsp;'}</div></div></div>`;
+const tbl=(h,r)=>`<div class="sc"><table><thead><tr>${h.map((x,i)=>`<th class="${i?'n':''}">${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map((y,i)=>`<td class="${i?'n':''}">${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const EM=`<div class="em">Chưa có dữ liệu trong khoảng thời gian này</div>`;
+const chipE=e=>e<=1?'<span class="tg g">Tốt (≤ 1%)</span>':e<=5?'<span class="tg y">Cảnh báo (1% – 5%)</span>':'<span class="tg r">Nghiêm trọng (&gt; 5%)</span>';
+const chipP=(p,m)=>p>=m?'<span class="tg r">Vượt ngưỡng</span>':p>=m*.7?'<span class="tg y">Cần theo dõi</span>':'<span class="tg g">Trong ngưỡng</span>';
+const so=(lb,k,o)=>`<label>${lb}<select onchange="sv('${k}',this.value)">${o.map(x=>`<option value="${x[0]}"${String(S[k])===String(x[0])?' selected':''}>${x[1]}</option>`).join('')}</select></label>`;
+const RU=[[7,'7 ngày gần nhất'],[30,'30 ngày gần nhất'],['m','Tháng này'],['c','Tùy chọn']];
+const RQ=[[1,'24 giờ gần nhất'],...RU];
+const FT=so('Tính năng','feat',[['all','Tất cả'],['sm','Tóm tắt văn bản'],['vo','Tin thoại']]);
+function sv(k,v){S[k]=(k==='range'&&v!=='m'&&v!=='c')?+v:v;S.page=0;R()}
+function cust(){const a=new Date(S.a),b=new Date(S.b),lim=S.tab==='qual'?90:365;if(!(a<=b)){S.cerr='Ngày bắt đầu phải nhỏ hơn hoặc bằng ngày kết thúc';return}const n=Math.round((b-a)/864e5)+1;if(n>lim){S.cerr=S.tab==='qual'?'Tối đa 90 ngày':'Tối đa 12 tháng';return}S.cerr='';S.cn=Math.min(n,60);R()}
+function dr(opts){return so('Khoảng thời gian','range',opts)+(S.range==='c'?`<label>Từ ngày<input type="date" value="${S.a}" onchange="S.a=this.value;cust();R()"></label><label>Đến ngày<input type="date" value="${S.b}" onchange="S.b=this.value;cust();R()"></label>`:'')}
+function use(){const A=D(),e=E(),tot=sum(A,vl),sm=sum(A,d=>d.sm),vo=sum(A,d=>d.vo),k=S.feat==='all'?1:S.feat==='sm'?.73:.53,u=Math.min(3280,Math.round(1915*k*(N()>=25?1.3:1)));
+ const rows=[['Tóm tắt văn bản',sm,Math.round(1402*(N()>=25?1.3:1)),'sm'],['Tin thoại',vo,Math.round(1011*(N()>=25?1.3:1)),'vo']].filter(r=>S.feat==='all'||S.feat===r[3]);
+ return `<div class="cs">${card('use','Tổng lượt dùng AI',e?0:f(tot),'Lượt thành công trong kỳ')+card('usr','Số user bật AI','3.280','Tại thời điểm hiện tại')+card('ok','Số user sử dụng AI',e?0:f(u),e?'Tỉ lệ sử dụng --':'Tỉ lệ sử dụng '+f(u/3280*100,1)+'%')}</div>
+ <div class="rw"><div class="p"><h2>Lượt dùng theo ngày</h2>${e?EM:bars(A,d=>S.feat==='all'?[d.sm,d.vo]:S.feat==='sm'?[d.sm,0]:[0,d.vo],S.feat==='all'?['Tóm tắt văn bản','Tin thoại']:null)}</div>
+ <div class="p"><h2>Lượt dùng theo tính năng</h2>${e?EM:tbl(['Tính năng','Lượt dùng','Tỉ trọng','Số user sử dụng'],rows.map(r=>[r[0],f(r[1]),f(r[1]/tot*100,1)+'%',f(r[2])]))}<div class="note">Tóm tắt nhiều tin nhắn: đang chờ PO xác nhận cách thống kê.</div></div></div>`}
+function cost(){const A=D(),e=E(),mo=S.mode==='month',tc=sum(A,cr),tk=tc*500*1.04,n=mo?180:A.length,tv=sum(A,vl);
+ const all=[];[...A].reverse().forEach((d,i)=>{const lab=d.lab+(i===0?' (Đang cập nhật)':'');[['Tóm tắt văn bản',d.c1,'sm'],['Tin thoại',d.c2,'vo']].filter(x=>S.feat==='all'||S.feat===x[2]).forEach(x=>all.push([lab,x[0],f(x[1]*300),f(x[1]*200*1.04),f(x[1]*500*1.04),f(x[1],2)]))});
+ const ps=20,pgs=Math.max(1,Math.ceil(all.length/ps)),pg=Math.min(S.page,pgs-1),rows=all.slice(pg*ps,pg*ps+ps);rows.push(['<b>Tổng kỳ</b>','','','',`<b>${f(tk)}</b>`,`<b>${f(tc,2)}</b>`]);
+ return `<div class="bn">Đề xuất · Đã dùng 82% hạn mức credit tháng 11, cảnh báo vàng từ 80% và đỏ từ 100%<div class="pr"><i style="width:82%"></i></div></div>
+ <div class="cs">${card('coin','Tổng credit đã trừ',e?0:f(tc,2),mo?'6 tháng gần nhất':'Trong kỳ đã chọn')+card('chip','Tổng token thực tế',e?0:f(tk),'Gồm cả lượt lỗi nhà cung cấp vẫn tính phí')+card('cal','Credit TB/ngày',e?'--':f(tc/n,2),'Tổng credit / số ngày')+card('bolt','Credit TB/lượt',e?'--':f(tc/tv,2),'Tổng credit / lượt thành công')}</div>
+ <div class="rw"><div class="p"><h2>Credit theo ${mo?'tháng':'ngày'}</h2>${e?EM:bars(A,d=>S.feat==='all'?[d.c1,d.c2]:S.feat==='sm'?[d.c1,0]:[0,d.c2],S.feat==='all'?['Tóm tắt văn bản','Tin thoại']:null)}</div>
+ <div class="p"><h2>Chi tiết<small>${all.length} dòng · 20 dòng/trang</small></h2>${e?EM:tbl(['Thời gian','Tính năng','Token vào','Token ra','Tổng token','Credit đã trừ'],rows)+`<div class="pg"><span>Trang ${pg+1}/${pgs}</span><button ${pg<1?'disabled':''} onclick="S.page=${pg-1};R()" aria-label="Trang trước">&lsaquo;</button><button ${pg>=pgs-1?'disabled':''} onclick="S.page=${pg+1};R()" aria-label="Trang sau">&rsaquo;</button></div>`}</div></div>`}
+function qual(){
+ const A=D(),e=E(),THR={sm:10,vo:30};
+ const fastv=(p,t)=>Math.max(85,Math.min(99.5,95+(t-p)/t*12));
+ const w=d=>S.feat==='sm'?[d.sm,0]:S.feat==='vo'?[0,d.vo]:[d.sm,d.vo];
+ const P95=d=>S.feat==='sm'?d.ps:S.feat==='vo'?d.pv:(d.sm*d.ps+d.vo*d.pv)/(d.sm+d.vo);
+ const FA=d=>{const[a,b]=w(d);return (a*fastv(d.ps,THR.sm)+b*fastv(d.pv,THR.vo))/((a+b)||1)};
+ const req=sum(A,vl),er=sum(A,d=>d.er)/A.length,p95=sum(A,P95)/A.length,fa=sum(A,FA)/A.length,te=Math.round(req*er/100);
+ const sh=[.48,.32,.13,.05,.02],nm=['Hết thời gian chờ','Lỗi từ nhà cung cấp AI','Nội dung không hợp lệ/không hỗ trợ','Lỗi hệ thống nội bộ','Khác'];
+ const fr=[['Tóm tắt văn bản',sum(A,d=>d.sm),'sm',sum(A,d=>d.ps)/A.length,.85],['Tin thoại',sum(A,d=>d.vo),'vo',sum(A,d=>d.pv)/A.length,1.25]].filter(r=>S.feat==='all'||S.feat===r[2]);
+ const ratio=Math.max(...fr.map(r=>r[3]/MAXT[r[2]])),unit=N()===1?'giờ':'ngày';
+ const sE=x=>x<=1?0:x<=5?1:2,sF=x=>x>=95?0:x>=90?1:2,sP=r=>r>=1?2:r>=.7?1:0;
+ const chipF=x=>['<span class="tg g">Tốt (≥ 95%)</span>','<span class="tg y">Cần theo dõi (90% – 95%)</span>','<span class="tg r">Cần xử lý (&lt; 90%)</span>'][sF(x)];
+ const chipS=s=>`<span class="tg ${['g','y','r'][s]}">${['Tốt','Cần theo dõi','Cần xử lý'][s]}</span>`;
+ const st=Math.max(sE(er),sF(fa)),per=N()===1?'24 giờ qua':S.range==='m'?'tháng này':N()+' ngày qua';
+ const worst=S.feat==='all'?'Tin thoại':fr[0][0];
+ const warn=[sE(er)>0?`Tỉ lệ lỗi ${f(er,2)}% (mức tốt: ≤ 1%)`:'',sF(fa)>0?`Tỉ lệ phản hồi nhanh ${f(fa,1)}% (mức tốt: ≥ 95%)`:''].filter(Boolean);
+ const bn=e?`<div class="sb n"><div class="dt">${I('info',24)}</div><div><div class="s0">Tình trạng dịch vụ AI</div><b>Chưa có dữ liệu trong khoảng thời gian này</b></div></div>`
+  :`<div class="sb ${['g','y','r'][st]}"><div class="dt">${I(st?'alert':'ok',26)}</div><div><div class="s0">Tình trạng dịch vụ AI</div><b>${['Dịch vụ AI hoạt động tốt','Dịch vụ AI cần theo dõi','Dịch vụ AI đang có vấn đề'][st]}</b><div>Trong ${per}, ${f(100-er,1)}% lượt dùng AI thành công và ${f(fa,1)}% phản hồi nhanh.</div>${st?`<div class="s2">Cần chú ý: ${warn.join(' · ')}${S.feat==='all'?' · Tính năng có tỉ lệ lỗi cao nhất: '+worst:''}</div>`:''}</div></div>`;
+ return bn+`<div class="cs">${card('alert','Tỉ lệ lỗi',e?'--':f(er,2)+'%',e?'':chipE(er),'Tỉ lệ lượt dùng AI không cho ra kết quả.')+card('time','Thời gian phản hồi trung bình',e?'--':f(p95*.42,2)+' giây','Từ lúc gửi yêu cầu đến khi nhận kết quả','Thời gian trung bình từ lúc gửi yêu cầu đến khi nhận kết quả.')+card('bolt','Tỉ lệ phản hồi nhanh',e?'--':f(fa,1)+'%',e?'':chipF(fa),'Phần trăm lượt dùng nhận kết quả trong mức thời gian nhanh (văn bản ≤ 10 giây, tin thoại ≤ 30 giây).')+card('clock','Thời gian chờ lâu nhất thường gặp',e?'--':f(p95,2)+' giây',e?'':chipP(ratio,1),'95% lượt dùng nhận kết quả nhanh hơn mức này. Chỉ 5% lượt chậm hơn.')}</div>
+ <div class="rw"><div class="p"><h2>Tỉ lệ lỗi (%) theo ${unit}</h2>${e?EM:line(A,d=>d.er,1,'%','g1')}</div><div class="p"><h2>Tỉ lệ phản hồi nhanh (%) theo ${unit}</h2>${e?EM:line(A,FA,1,'%','g2',80)}</div></div>
+ <div class="rw"><div class="p"><h2>Phân loại lỗi</h2>${e?EM:tbl(['Loại lỗi','Số lượng','Tỉ trọng'],nm.map((x,i)=>[x,f(Math.round(te*sh[i])),f(sh[i]*100,1)+'%']))}</div>
+ <div class="p"><h2>Chất lượng theo tính năng</h2>${e?EM:tbl(['Tính năng','Yêu cầu','Tỉ lệ lỗi','Phản hồi TB','Tỉ lệ nhanh','Chờ lâu nhất','Đánh giá'],fr.map(r=>{const fv=r[2]==='sm'?fastv(r[3],THR.sm):fastv(r[3],THR.vo),el=er*r[4]*(r[4]>1?1:1);return[r[0],f(r[1]),f(el,2)+'%',f(r[3]*.42,2)+' giây',f(fv,1)+'%',f(r[3],2)+' giây',chipS(Math.max(sF(fv),sP(r[3]/MAXT[r[2]]),sE(el)))]}))}<div class="note">Mức nhanh: văn bản ≤ 10 giây, tin thoại ≤ 30 giây. Thời gian xử lý tối đa: 15 giây (văn bản), 45 giây (tin thoại). Cột Đánh giá lấy mức xấu nhất của 3 chỉ số.</div></div></div>`}
+function R(){
+ $('#nav').innerHTML=[['Dashboard vận hành',0],['Dashboard theo dõi AI',1],['Người dùng',0],['Phân quyền',0],['Cài đặt',0]].map(x=>`<button class="${x[1]?'on':''}" ${x[1]?'':'disabled'}>${x[0]}</button>`).join('');
+ const T=[['use','Sử dụng'],['cost','Chi phí'],['qual','Chất lượng']];
+ let h;
+ if(S.view==='noperm')h=`<div class="p em"><h2>Bạn không có quyền truy cập</h2>Tài khoản chưa được cấp quyền “Xem thống kê AI”. Liên hệ quản trị viên để được cấp quyền.</div>`;
+ else{
+  const mo=S.tab==='cost'&&S.mode==='month';
+  const fl=S.tab==='cost'?`<label>Chế độ xem<span class="sg"><button class="${mo?'':'on'}" onclick="sv('mode','day')">Ngày</button><button class="${mo?'on':''}" onclick="sv('mode','month')">Tháng</button></span></label>${mo?'':dr(RU)}`:dr(S.tab==='qual'?RQ:RU);
+  h=`<div class="p"><div class="bar"><div class="tabs">${T.map(x=>`<button class="${S.tab===x[0]?'on':''}" onclick="S.tab='${x[0]}';S.range='${x[0]}'==='qual'?1:'${x[0]}'==='cost'?30:7;S.cerr='';S.page=0;R()">${x[1]}</button>`).join('')}</div><span class="upd">${I('refresh',14)}Cập nhật lúc 14:00 28/11/2026</span></div>
+  ${S.view==='error'?'':`<div class="fl">${fl}${FT}</div>${S.cerr?`<div class="err" role="alert">${S.cerr}</div>`:''}`}</div>`
+  +(S.view==='error'?`<div class="bn red" style="margin-top:16px" role="alert">Không tải được dữ liệu. Vui lòng thử lại. <button class="btn" style="margin-left:12px" onclick="S.view='ok';$('#vw').value='ok';R()">Thử lại</button></div>`:S.tab==='use'?use():S.tab==='cost'?cost():qual());
+ }
+ $('#app').innerHTML=h;
+}
+const tp=$('#tip');
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.inf');if(t){const r=t.getBoundingClientRect();tp.innerHTML=t.getAttribute('data-tip');tp.style.display='block';tp.style.left=Math.min(r.left,innerWidth-tp.offsetWidth-8)+'px';tp.style.top=(r.bottom+8)+'px'}});
+document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){tp.innerHTML=t.getAttribute('data-tip');tp.style.display='block';tp.style.left=Math.min(e.clientX+14,innerWidth-tp.offsetWidth-8)+'px';tp.style.top=(e.clientY+14)+'px'}else tp.style.display='none'});
+R();
+</script>
+</body>
+</html>
